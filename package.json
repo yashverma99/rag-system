@@ -1,0 +1,13 @@
+{
+  "name": "vectordb-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vector database demo with HNSW, KD-Tree, and a Node.js REST API",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
