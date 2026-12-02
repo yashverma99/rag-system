@@ -1,4 +1,4 @@
-# VectorDB — Build a Vector Database from Scratch in Node.js
+# rag-system — VectorDB: Build a Vector Database from Scratch in Node.js
 
 A fully working **Vector Database** built from scratch in Node.js with a web UI.  
 Implements **HNSW**, **KD-Tree**, and **Brute Force** search algorithms side-by-side, plus a **RAG pipeline** powered by a local LLM via Ollama.
