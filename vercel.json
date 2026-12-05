@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index?route=$1"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "views/index.html"
+    }
+  }
+}

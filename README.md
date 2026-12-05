@@ -56,6 +56,18 @@ You need **Node.js 18 or newer** to run the app. Install **Ollama** if you want 
 
 ---
 
+## Deploy to Vercel
+
+The demo UI and vector-search API can run on Vercel:
+
+1. Import this repository in the [Vercel dashboard](https://vercel.com/new), or install the Vercel CLI and run `npx vercel` from the project directory.
+2. Keep the project settings at their defaults; `vercel.json` routes requests to the Node.js function.
+3. To create a production deployment with the CLI, run `npx vercel --prod`.
+
+Vercel functions are ephemeral and may run in separate instances. Demo vector changes and uploaded documents are held only in memory and are not persistent. Ollama runs locally, so Vercel cannot reach the default `127.0.0.1:11434` service; document embedding and AI-answer features require an externally hosted, reachable Ollama service and an `OLLAMA_URL` environment variable. The demo search and UI do not require Ollama.
+
+---
+
 ## Step-by-Step Setup (Windows)
 
 ### Step 1 — Install Node.js
@@ -236,25 +248,31 @@ curl -X POST http://localhost:8080/doc/ask `
 
 ```
 VectorDB/
-├── server.js       ← Node.js backend (HNSW, KD-Tree, REST API, RAG)
+├── server.js       ← Application entry point and HTTP server
+├── controllers/
+│   └── api-controller.js ← HTTP routes and request/response handling
+├── models/
+│   ├── vector-db.js       ← Vector database and search algorithms
+│   └── document-db.js     ← Document embedding index
+├── services/
+│   └── ollama.js          ← Ollama integration and text chunking
+├── views/
+│   └── index.html         ← Browser UI (PCA scatter plot, chat, benchmark)
 ├── package.json    ← Start and test commands (no external dependencies)
-├── index.html      ← Frontend (PCA scatter plot, chat UI, benchmark)
 ├── test/
 │   └── server.test.js
 ├── main.cpp        ← Original C++ implementation (reference)
 └── README.md       ← This file
 ```
 
-### Architecture (server.js)
+### MVC Architecture
 
 ```
-BruteForce          O(N·d)      Exact, baseline
-KDTree              O(log N)    Exact, axis-aligned partitioning
-HNSW                O(log N)    Approximate, multilayer small-world graph
-
-VectorDB            Unified interface over all 3 (16D demo vectors)
-DocumentDB          HNSW index for real Ollama embeddings
-Ollama client       Built-in fetch → /api/embeddings + /api/generate
+View        views/index.html — browser UI
+Controller  controllers/api-controller.js — HTTP endpoints and validation
+Models      models/vector-db.js, models/document-db.js — index and data operations
+Service     services/ollama.js — embeddings and text generation
+Bootstrap   server.js — creates the HTTP server and starts the app
 ```
 
 ---
